@@ -1,0 +1,20 @@
+{
+  "name": "Toshkent viloyati maktabgacha va maktab ta'limi boshqarmasi",
+  "short_name": "TVB Boshqarma",
+  "description": "Toshkent viloyati maktabgacha va maktab ta'limi boshqarmasi boshqaruv tizimi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1a2e",
+  "theme_color": "#0c1a2e",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
