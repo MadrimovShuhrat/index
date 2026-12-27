@@ -1,0 +1,74 @@
+{
+  "mcpServers": {
+    "everything": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything@2.5.1"]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2.6.0", "."]
+    },
+    "knowledge-graph": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.4"]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking@2.2.2"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch@2026.12.25"]
+    },
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git@2026.12.25", "--repository", "."]
+    },
+    "time": {
+      "command": "uvx",
+      "args": ["mcp-server-time@2026.12.25"]
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@brave/brave-search-mcp-server@2.2.0"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY:-}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--headless",
+        "--isolated",
+        "--no-sandbox",
+        "--executable-path",
+        "${CHROMIUM_PATH:-/opt/pw-browsers/chromium}"
+      ]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN:-}"
+      }
+    },
+    "slack": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack@2025.4.25"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN:-}",
+        "SLACK_TEAM_ID": "${SLACK_TEAM_ID:-}"
+      }
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres@0.6.2",
+        "${DATABASE_URL:-postgresql://localhost/postgres}"
+      ]
+    }
+  }
+}
